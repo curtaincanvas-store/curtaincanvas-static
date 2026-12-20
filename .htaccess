@@ -1,0 +1,23 @@
+RewriteEngine On
+
+# Permanent sofa and chair cover page URL.
+RewriteCond %{REQUEST_URI} ^(.*/)other-products/sofa-and-chair-cover(?:/index\.html)?/?$
+RewriteRule ^other-products/sofa-and-chair-cover(?:/index\.html)?/?$ %1other-products/sofa-and-chair-covers-in-bangladesh/ [R=301,L]
+
+
+# Permanent collection landing-page URL (supports subdirectory installs).
+RewriteCond %{REQUEST_URI} ^(.*/)curtain-collection/our-luxury-curtain-collection-in-bangladesh(?:/index\.html)?/?$
+RewriteRule ^curtain-collection/our-luxury-curtain-collection-in-bangladesh(?:/index\.html)?/?$ %1curtain-collection/ [R=301,L]
+
+RewriteCond %{REQUEST_URI} ^(.*)/collection/(.*)$
+RewriteRule ^collection/(.*)$ %1/curtain-collection/%2 [R=301,L]
+RewriteCond %{REQUEST_URI} ^(.*/)about/(?:reviews|curtain-canvas-reviews)/?$
+RewriteRule ^about/(?:reviews|curtain-canvas-reviews)/?$ %1our-project/client-reviews/ [R=301,L]
+
+RewriteCond %{REQUEST_URI} ^(.*/)project(?:/|$)
+RewriteRule ^project(?:/(.*))?$ %1our-project/$1 [R=301,L]
+RewriteCond %{REQUEST_URI} ^(.*/)our-project/our-completed-curtain-projects-in-bangladesh/?$
+RewriteRule ^our-project/our-completed-curtain-projects-in-bangladesh/?$ %1our-project/ [R=301,L]
+
+RewriteCond %{REQUEST_URI} ^(.*/)contact-us(?:/|$)
+RewriteRule ^contact-us(?:/(.*))?$ %1about/contact-us/$1 [R=301,L]

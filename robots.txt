@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: tailoreditbd.github.io/curtaincanvas/sitemap.xml
