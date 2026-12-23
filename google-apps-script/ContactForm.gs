@@ -23,11 +23,14 @@ function doGet() {
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
-  lock.waitLock(15000);
+  const data = e && e.parameter ? e.parameter : {};
+  const requestId = String(data.requestId || '').slice(0, 100);
+  let locked = false;
 
   try {
-    const data = e && e.parameter ? e.parameter : {};
-    if (String(data.website || '').trim()) return responsePage('Thank you.');
+    lock.waitLock(15000);
+    locked = true;
+    if (String(data.website || '').trim()) return responsePage('The request could not be accepted. Please contact us by phone.', false, requestId);
 
     const fullName = clean(data.fullName, 120);
     const phone = clean(data.phone, 30);
@@ -37,14 +40,14 @@ function doPost(e) {
     const source = clean(data.source, 220) || 'Website contact form';
 
     if (!fullName || !phone || ALLOWED_SPACE_TYPES.indexOf(spaceType) === -1) {
-      return responsePage('Required fields are missing or invalid.');
+      return responsePage('Required fields are missing or invalid.', false, requestId);
     }
 
     const photos = parsePhotos(data.photos);
     const photoLinks = savePhotosToDrive(photos, phone);
     const spreadsheet = SpreadsheetApp.openById(SPREADSHEET_ID);
-    const sheet = spreadsheet.getSheetByName(SHEET_NAME) || spreadsheet.getSheets()[0];
-    if (!sheet) throw new Error('No worksheet tab is available.');
+    const sheet = spreadsheet.getSheetByName(SHEET_NAME);
+    if (!sheet) throw new Error('Required worksheet tab not found: ' + SHEET_NAME);
 
     sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
     sheet.getRange(1, 1, 1, HEADERS.length)
@@ -67,13 +70,14 @@ function doPost(e) {
     ]]);
     sheet.getRange(nextRow, 5).setWrap(true);
     setLinkedPhotoCell(sheet.getRange(nextRow, 8), photoLinks);
+    SpreadsheetApp.flush();
 
-    return responsePage('Your consultation request was received.');
+    return responsePage('Your consultation request was received.', true, requestId);
   } catch (error) {
-    console.error(error);
-    return responsePage('We could not save the request. Please contact Curtain Canvas directly.');
+    console.error('Contact submission ' + requestId + ': ' + (error.stack || error));
+    return responsePage('We could not save the request. Please contact Curtain Canvas directly.', false, requestId);
   } finally {
-    lock.releaseLock();
+    if (locked) lock.releaseLock();
   }
 }
 
@@ -159,8 +163,12 @@ function clean(value, maxLength) {
   return text;
 }
 
-function responsePage(message) {
-  return HtmlService.createHtmlOutput('<!doctype html><meta charset="utf-8"><p>' + escapeHtml(message) + '</p>');
+function responsePage(message, ok, requestId) {
+  // No customer details are included in the cross-frame acknowledgement.
+  const payload = JSON.stringify({type: 'curtaincanvas:submission', ok: ok === true, requestId: requestId || '', message: message})
+    .replace(/</g, '\\u003c');
+  return HtmlService.createHtmlOutput('<!doctype html><meta charset="utf-8"><p>' + escapeHtml(message) + '</p><script>window.top.postMessage(' + payload + ', "*");</script>')
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 
 function escapeHtml(value) {

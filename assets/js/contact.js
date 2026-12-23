@@ -19,6 +19,11 @@
   const allowedPhotoTypes = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif', 'image/avif']);
   let awaitingResponse = false;
   let responseTimeout = null;
+  let requestId = '';
+  const requestField = document.createElement('input');
+  requestField.type = 'hidden';
+  requestField.name = 'requestId';
+  form.appendChild(requestField);
 
   if (endpoint) form.action = endpoint;
 
@@ -91,6 +96,7 @@
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (form.querySelector('.form-submit').disabled) return;
     setStatus('');
 
     if (!form.checkValidity()) {
@@ -127,6 +133,8 @@
       if (photoPayload) photoPayload.value = JSON.stringify(photos);
 
       setStatus('Sending your consultation request...');
+      requestId = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      requestField.value = requestId;
       awaitingResponse = true;
       HTMLFormElement.prototype.submit.call(form);
       responseTimeout = window.setTimeout(() => {
@@ -135,16 +143,32 @@
         button.disabled = false;
         button.innerHTML = button.dataset.originalText;
         setStatus('We could not confirm the submission. Please try again or contact us by phone.', 'error');
-      }, 30000);
+      }, 90000);
     } catch (error) {
+      awaitingResponse = false;
+      window.clearTimeout(responseTimeout);
       button.disabled = false;
       button.innerHTML = button.dataset.originalText;
       setStatus(error.message || 'The selected photos could not be prepared. Please try again.', 'error');
     }
   });
 
-  responseFrame?.addEventListener('load', () => {
+  // Apps Script wraps HtmlService output in its own iframe, so the message
+  // source can be a nested frame. Validate its origin and this submission ID.
+  window.addEventListener('message', (event) => {
+    if (!responseFrame || !awaitingResponse) return;
+    if (!/^https:\/\/(?:script\.google\.com|(?:[a-z0-9-]+[.-])?script\.googleusercontent\.com)$/.test(event.origin)) return;
+    const result = event.data;
+    if (!result || result.type !== 'curtaincanvas:submission' || result.requestId !== requestId) return;
     const button = form.querySelector('.form-submit');
-    if (button) finishSubmission(button);
+    if (result.ok === true) {
+      if (button) finishSubmission(button);
+      return;
+    }
+    awaitingResponse = false;
+    window.clearTimeout(responseTimeout);
+    button.disabled = false;
+    button.innerHTML = button.dataset.originalText;
+    setStatus(result.message || 'We could not save your request. Please contact us by phone.', 'error');
   });
 })();
