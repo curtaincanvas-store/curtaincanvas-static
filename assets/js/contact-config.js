@@ -1,2 +1,2 @@
 /* Paste the deployed Google Apps Script Web App /exec URL between the quotes. */
-window.CURTAIN_CANVAS_FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbw9mntlvrmafpevJNbuyldmj8kBUrRb7G6KX6rnzbWJFz5te8gN5LWdTtGIkjB6N_j1/exec';
+window.CURTAIN_CANVAS_FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyE3nKgQ55ING8tJnK4ogHUrLVPgB2tB8liQZeWYzyh2qjeVT-iLoFHVjcUP0wFZIU/exec';
