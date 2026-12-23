@@ -6,6 +6,7 @@
 4. Keep **Execute as: Me** and **Who has access: Anyone**.
 5. Authorize the requested Google Sheets and Google Drive permissions once as the Sheet owner. Website visitors will never be asked to sign in or authorize Google.
 6. Keep the existing `/exec` Web App URL in `assets/js/contact-config.js`.
+   Open that URL in the browser: it must show `Version: 20261223-confirmation-v1`. If the version is missing, the URL still serves an older receiver. Saving the editor alone does not update a published deployment; edit that exact deployment and select **New version**.
 7. Upload the updated `assets/js/contact.js` and `about/contact-us/index.html` together with the receiver deployment. The updated frontend requires the updated Apps Script acknowledgement; an older receiver will time out rather than display a false success.
 8. Submit one test entry from `/about/contact-us/` without photos and confirm the row in `web-booking-data`, then test with a photo and confirm its Drive link. A website upload alone does not update Apps Script.
 

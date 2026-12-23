@@ -142,7 +142,7 @@
         awaitingResponse = false;
         button.disabled = false;
         button.innerHTML = button.dataset.originalText;
-        setStatus('We could not confirm the submission. Please try again or contact us by phone.', 'error');
+        setStatus('Your request may have been received, but we could not confirm it. Please contact us by phone before submitting again.', 'error');
       }, 90000);
     } catch (error) {
       awaitingResponse = false;

@@ -18,7 +18,7 @@ const MAX_PHOTOS = 3;
 const MAX_PHOTO_BYTES = 4 * 1024 * 1024;
 
 function doGet() {
-  return HtmlService.createHtmlOutput('Curtain Canvas consultation form receiver is active.');
+  return HtmlService.createHtmlOutput('Curtain Canvas consultation form receiver is active. Version: 20261223-confirmation-v1');
 }
 
 function doPost(e) {
