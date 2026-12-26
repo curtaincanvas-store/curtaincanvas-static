@@ -126,6 +126,18 @@
            ]
          }
       </script>
+      <style>
+         .home-achievement{padding:72px 0;border-top:1px solid rgba(255,255,255,.06)}
+         .home-achievement-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,7vw,100px);align-items:center}
+         .home-achievement-copy h2{margin:15px 0 28px}
+         .home-achievement-copy>p:not(.eyebrow){color:rgba(255,255,255,.9);font-size:1rem;line-height:1.8}
+         .home-achievement-media{width:100%;max-width:420px;aspect-ratio:420 / 400;justify-self:center;overflow:hidden}
+         .home-achievement-media a{display:block;width:100%;height:100%}
+         .home-achievement-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:right center}
+         .home-achievement-media a:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+         @media(max-width:991.98px){.home-achievement-layout{grid-template-columns:1fr}.home-achievement{padding:64px 0}}
+         @media(max-width:767.98px){.home-achievement{padding:52px 0}.home-achievement-layout{gap:30px}}
+      </style>
    </head>
    <body>
       <!-- Google Tag Manager (noscript) -->
@@ -263,6 +275,25 @@
                </div>
             </div>
          </section>         
+         <section class="home-achievement section-dark" aria-labelledby="achievement-title">
+            <div class="container-wide home-achievement-layout">
+               <div class="home-achievement-copy reveal">
+                  <p class="eyebrow">Internationally Recognised Quality</p>
+                  <h2 id="achievement-title">Curtain Canvas &ndash; An ISO 9001:2015 Certified Curtain Brand in Bangladesh</h2>
+                  <p>Luxury is not only about how it looks. It is also about the standards behind it.</p>
+                  <p>Curtain Canvas is an ISO 9001:2015 certified curtain brand in Bangladesh, reflecting our commitment to quality management, customer satisfaction, professional service and continuous improvement.</p>
+                  <p>From interior-focused curtain consultation and fabric selection to precise measurement, custom tailoring, professional installation and after-sales support, our approach is built around consistency, care and attention to detail.</p>
+                  <p>With internationally recognised quality management standards, Curtain Canvas brings together aesthetics, craftsmanship and professionalism to create a more reliable curtain experience.</p>
+                  <p><em>Internationally Recognised Standards. Locally Delivered Excellence.</em></p>
+                  <a class="btn btn-outline-gold" href="about/certification/">View Our Certification <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+               </div>
+               <div class="home-achievement-media reveal">
+                  <a href="assets/img/hero/curtain-canvas-iso-certificate-slider.webp" target="_blank" rel="noopener noreferrer" aria-label="View Curtain Canvas ISO 9001:2015 certificate at full size (opens in a new tab)">
+                     <img src="assets/img/hero/curtain-canvas-iso-certificate-slider.webp" alt="Curtain Canvas ISO 9001:2015 quality management system certificate" width="1671" height="941" loading="lazy" decoding="async">
+                  </a>
+               </div>
+            </div>
+         </section>
          <section class="collection section-dark" id="collection">
             <div class="container-wide">
                <div class="section-heading text-center reveal">
