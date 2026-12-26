@@ -131,12 +131,12 @@
          .home-achievement-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,7vw,100px);align-items:center}
          .home-achievement-copy h2{margin:15px 0 28px}
          .home-achievement-copy>p:not(.eyebrow){color:rgba(255,255,255,.9);font-size:1rem;line-height:1.8}
-         .home-achievement-media{width:100%;max-width:420px;aspect-ratio:420 / 400;justify-self:center;overflow:hidden}
+         .home-achievement-media{width:100%;height:560px;justify-self:center;overflow:hidden}
          .home-achievement-media a{display:block;width:100%;height:100%}
          .home-achievement-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:right center}
          .home-achievement-media a:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
-         @media(max-width:991.98px){.home-achievement-layout{grid-template-columns:1fr}.home-achievement{padding:64px 0}}
-         @media(max-width:767.98px){.home-achievement{padding:52px 0}.home-achievement-layout{gap:30px}}
+         @media(max-width:991.98px){.home-achievement-layout{grid-template-columns:1fr}.home-achievement-media{height:500px}.home-achievement{padding:64px 0}}
+         @media(max-width:767.98px){.home-achievement{padding:52px 0}.home-achievement-layout{gap:30px}.home-achievement-media{height:410px}}
       </style>
    </head>
    <body>
